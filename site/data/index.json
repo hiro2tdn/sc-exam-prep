@@ -1,6 +1,190 @@
 {
   "questions": [
     {
+      "id": "2025-autumn-pm-q1",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "秋期",
+      "number": 1,
+      "title": "コンサルティング業務で利用するSaaS",
+      "source": "出典：令和7年度 秋期 情報処理安全確保支援士試験 午後 問1",
+      "subQuestions": [
+        {
+          "id": "2025-autumn-pm-q1-1",
+          "label": "設問1"
+        },
+        {
+          "id": "2025-autumn-pm-q1-2-1",
+          "label": "設問2（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-2-2",
+          "label": "設問2（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-2-3",
+          "label": "設問2（3）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-2-4",
+          "label": "設問2（4）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-2-5",
+          "label": "設問2（5）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-3-1",
+          "label": "設問3（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-3-2",
+          "label": "設問3（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-3-3",
+          "label": "設問3（3）"
+        },
+        {
+          "id": "2025-autumn-pm-q1-4",
+          "label": "設問4"
+        }
+      ]
+    },
+    {
+      "id": "2025-autumn-pm-q2",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "秋期",
+      "number": 2,
+      "title": "暗号資産交換業におけるセキュリティ",
+      "source": "出典：令和7年度 秋期 情報処理安全確保支援士試験 午後 問2",
+      "subQuestions": [
+        {
+          "id": "2025-autumn-pm-q2-1",
+          "label": "設問1"
+        },
+        {
+          "id": "2025-autumn-pm-q2-2",
+          "label": "設問2"
+        },
+        {
+          "id": "2025-autumn-pm-q2-3-1",
+          "label": "設問3（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-3-2",
+          "label": "設問3（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-3-3",
+          "label": "設問3（3）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-4-2",
+          "label": "設問4（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-4-3",
+          "label": "設問4（3）"
+        },
+        {
+          "id": "2025-autumn-pm-q2-4-4",
+          "label": "設問4（4）"
+        }
+      ]
+    },
+    {
+      "id": "2025-autumn-pm-q3",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "秋期",
+      "number": 3,
+      "title": "情報システムのセキュリティ強化",
+      "source": "出典：令和7年度 秋期 情報処理安全確保支援士試験 午後 問3",
+      "subQuestions": [
+        {
+          "id": "2025-autumn-pm-q3-1-1",
+          "label": "設問1（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q3-1-2-b",
+          "label": "設問1（2）　b"
+        },
+        {
+          "id": "2025-autumn-pm-q3-1-2-c",
+          "label": "設問1（2）　c"
+        },
+        {
+          "id": "2025-autumn-pm-q3-2",
+          "label": "設問2"
+        },
+        {
+          "id": "2025-autumn-pm-q3-3",
+          "label": "設問3"
+        },
+        {
+          "id": "2025-autumn-pm-q3-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q3-4-2",
+          "label": "設問4（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q3-5-1",
+          "label": "設問5（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q3-5-2",
+          "label": "設問5（2）"
+        }
+      ]
+    },
+    {
+      "id": "2025-autumn-pm-q4",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "秋期",
+      "number": 4,
+      "title": "製造業におけるセキュリティ管理",
+      "source": "出典：令和7年度 秋期 情報処理安全確保支援士試験 午後 問4",
+      "subQuestions": [
+        {
+          "id": "2025-autumn-pm-q4-1-a",
+          "label": "設問1　a"
+        },
+        {
+          "id": "2025-autumn-pm-q4-1-b",
+          "label": "設問1　b"
+        },
+        {
+          "id": "2025-autumn-pm-q4-2-1",
+          "label": "設問2（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q4-2-2",
+          "label": "設問2（2）"
+        },
+        {
+          "id": "2025-autumn-pm-q4-3",
+          "label": "設問3"
+        },
+        {
+          "id": "2025-autumn-pm-q4-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-autumn-pm-q4-4-2",
+          "label": "設問4（2）"
+        }
+      ]
+    },
+    {
       "id": "2025-spring-pm-q1",
       "year": 2025,
       "yearLabel": "令和7年度",
