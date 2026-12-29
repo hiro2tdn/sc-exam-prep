@@ -1,0 +1,248 @@
+{
+  "questions": [
+    {
+      "id": "2025-spring-pm-q1",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "春期",
+      "number": 1,
+      "title": "サプライチェーンのリスク対策",
+      "source": "出典：令和7年度 春期 情報処理安全確保支援士試験 午後 問1",
+      "subQuestions": [
+        {
+          "id": "2025-spring-pm-q1-1-1",
+          "label": "設問1（1）"
+        },
+        {
+          "id": "2025-spring-pm-q1-1-2",
+          "label": "設問1（2）"
+        },
+        {
+          "id": "2025-spring-pm-q1-2-1",
+          "label": "設問2（1）"
+        },
+        {
+          "id": "2025-spring-pm-q1-2-2",
+          "label": "設問2（2）"
+        },
+        {
+          "id": "2025-spring-pm-q1-2-3",
+          "label": "設問2（3）"
+        },
+        {
+          "id": "2025-spring-pm-q1-3-1",
+          "label": "設問3（1）"
+        },
+        {
+          "id": "2025-spring-pm-q1-3-2",
+          "label": "設問3（2）"
+        },
+        {
+          "id": "2025-spring-pm-q1-4",
+          "label": "設問4"
+        },
+        {
+          "id": "2025-spring-pm-q1-5-1",
+          "label": "設問5（1）"
+        },
+        {
+          "id": "2025-spring-pm-q1-5-2-a",
+          "label": "設問5（2）（あ）"
+        },
+        {
+          "id": "2025-spring-pm-q1-5-2-b",
+          "label": "設問5（2）（い）"
+        }
+      ]
+    },
+    {
+      "id": "2025-spring-pm-q2",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "春期",
+      "number": 2,
+      "title": "脆弱性診断と対応優先度の評価",
+      "source": "出典：令和7年度 春期 情報処理安全確保支援士試験 午後 問2",
+      "subQuestions": [
+        {
+          "id": "2025-spring-pm-q2-1",
+          "label": "設問1"
+        },
+        {
+          "id": "2025-spring-pm-q2-2-f",
+          "label": "設問2　f"
+        },
+        {
+          "id": "2025-spring-pm-q2-2-g",
+          "label": "設問2　g"
+        },
+        {
+          "id": "2025-spring-pm-q2-3-1",
+          "label": "設問3（1）"
+        },
+        {
+          "id": "2025-spring-pm-q2-3-2",
+          "label": "設問3（2）"
+        },
+        {
+          "id": "2025-spring-pm-q2-3-3",
+          "label": "設問3（3）"
+        },
+        {
+          "id": "2025-spring-pm-q2-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-spring-pm-q2-4-2",
+          "label": "設問4（2）"
+        },
+        {
+          "id": "2025-spring-pm-q2-5-1-a",
+          "label": "設問5（1）　現状値"
+        },
+        {
+          "id": "2025-spring-pm-q2-5-1-b",
+          "label": "設問5（1）　EPSS値"
+        },
+        {
+          "id": "2025-spring-pm-q2-5-2",
+          "label": "設問5（2）"
+        },
+        {
+          "id": "2025-spring-pm-q2-5-3",
+          "label": "設問5（3）"
+        },
+        {
+          "id": "2025-spring-pm-q2-6",
+          "label": "設問6"
+        }
+      ]
+    },
+    {
+      "id": "2025-spring-pm-q3",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "春期",
+      "number": 3,
+      "title": "スマートフォン用アプリの脆弱性と対策",
+      "source": "出典：令和7年度 春期 情報処理安全確保支援士試験 午後 問3",
+      "subQuestions": [
+        {
+          "id": "2025-spring-pm-q3-1-1",
+          "label": "設問1（1）"
+        },
+        {
+          "id": "2025-spring-pm-q3-1-2",
+          "label": "設問1（2）"
+        },
+        {
+          "id": "2025-spring-pm-q3-1-3",
+          "label": "設問1（3）"
+        },
+        {
+          "id": "2025-spring-pm-q3-1-4",
+          "label": "設問1（4）"
+        },
+        {
+          "id": "2025-spring-pm-q3-2-1",
+          "label": "設問2（1）"
+        },
+        {
+          "id": "2025-spring-pm-q3-2-2",
+          "label": "設問2（2）"
+        },
+        {
+          "id": "2025-spring-pm-q3-2-3",
+          "label": "設問2（3）"
+        },
+        {
+          "id": "2025-spring-pm-q3-3",
+          "label": "設問3"
+        },
+        {
+          "id": "2025-spring-pm-q3-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-spring-pm-q3-4-2",
+          "label": "設問4（2）"
+        }
+      ]
+    },
+    {
+      "id": "2025-spring-pm-q4",
+      "year": 2025,
+      "yearLabel": "令和7年度",
+      "season": "春期",
+      "number": 4,
+      "title": "公開IT資産の把握と脆弱性管理",
+      "source": "出典：令和7年度 春期 情報処理安全確保支援士試験 午後 問4",
+      "subQuestions": [
+        {
+          "id": "2025-spring-pm-q4-1-a",
+          "label": "設問1　サーバ名"
+        },
+        {
+          "id": "2025-spring-pm-q4-1-b",
+          "label": "設問1　変更内容"
+        },
+        {
+          "id": "2025-spring-pm-q4-2-1-a",
+          "label": "設問2（1）　a"
+        },
+        {
+          "id": "2025-spring-pm-q4-2-1-b",
+          "label": "設問2（1）　b"
+        },
+        {
+          "id": "2025-spring-pm-q4-2-2",
+          "label": "設問2（2）"
+        },
+        {
+          "id": "2025-spring-pm-q4-2-3",
+          "label": "設問2（3）"
+        },
+        {
+          "id": "2025-spring-pm-q4-2-4",
+          "label": "設問2（4）"
+        },
+        {
+          "id": "2025-spring-pm-q4-3-1",
+          "label": "設問3（1）"
+        },
+        {
+          "id": "2025-spring-pm-q4-3-2",
+          "label": "設問3（2）"
+        },
+        {
+          "id": "2025-spring-pm-q4-3-3-a",
+          "label": "設問3（3）　継続利用する場合"
+        },
+        {
+          "id": "2025-spring-pm-q4-3-3-b",
+          "label": "設問3（3）　継続利用しない場合"
+        },
+        {
+          "id": "2025-spring-pm-q4-4-1",
+          "label": "設問4（1）"
+        },
+        {
+          "id": "2025-spring-pm-q4-4-2",
+          "label": "設問4（2）"
+        },
+        {
+          "id": "2025-spring-pm-q4-4-3",
+          "label": "設問4（3）"
+        },
+        {
+          "id": "2025-spring-pm-q4-4-4-a",
+          "label": "設問4（4）　項番1"
+        },
+        {
+          "id": "2025-spring-pm-q4-4-4-b",
+          "label": "設問4（4）　項番2"
+        }
+      ]
+    }
+  ]
+}

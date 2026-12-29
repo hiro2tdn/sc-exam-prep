@@ -1,0 +1,87 @@
+// 学習履歴の保存。端末内（localStorage）だけに置き、外部へは送らない。
+//   draft:<設問id>    解答途中の内容 {text, revealed, attemptId, updatedAt}
+//   attempts:<設問id> 解答記録（Attempt）の配列。古い順
+
+const PREFIX = 'sc-exam-prep:v1:';
+export const GRADES = ['○', '△', '×'];
+
+export function createStore(storage, { onError = () => {}, now = () => new Date() } = {}) {
+  const read = (key, fallback) => {
+    try {
+      const raw = storage.getItem(PREFIX + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  };
+  const write = (key, value) => {
+    try {
+      storage.setItem(PREFIX + key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      onError(e);
+      return false;
+    }
+  };
+
+  const getDraft = (id) => ({ text: '', revealed: false, attemptId: null, ...read(`draft:${id}`, {}) });
+  const getAttempts = (id) => read(`attempts:${id}`, []);
+  const putDraft = (id, patch) => {
+    const draft = { ...getDraft(id), ...patch, updatedAt: now().toISOString() };
+    write(`draft:${id}`, draft);
+    return draft;
+  };
+
+  return {
+    getDraft,
+    getAttempts,
+
+    /** 開示後の解答は比較対象として固定するため、上書きしない。 */
+    saveText(id, text) {
+      const draft = getDraft(id);
+      return draft.revealed ? draft : putDraft(id, { text });
+    },
+
+    /** 画面に見えている解答を確定させてから開示済みにする。 */
+    reveal(id, text) {
+      const draft = getDraft(id);
+      return draft.revealed ? draft : putDraft(id, { text, revealed: true });
+    },
+
+    /** 自己採点。開示前は記録しない。同じ解答の付け直しは記録を増やさず更新する。 */
+    grade(id, grade, mode = '通常演習') {
+      if (!GRADES.includes(grade)) throw new Error(`不正な採点: ${grade}`);
+      const draft = getDraft(id);
+      if (!draft.revealed) return null;
+      const attempts = getAttempts(id);
+      const existing = attempts.find((a) => a.id === draft.attemptId);
+      if (existing) {
+        existing.grade = grade;
+        write(`attempts:${id}`, attempts);
+        return existing;
+      }
+      const answeredAt = now().toISOString();
+      const attempt = {
+        id: `${answeredAt}-${attempts.length}`,
+        subQuestionId: id,
+        answerText: draft.text,
+        grade,
+        reasonTag: null,
+        mode,
+        answeredAt,
+      };
+      if (write(`attempts:${id}`, [...attempts, attempt])) putDraft(id, { attemptId: attempt.id });
+      return attempt;
+    },
+
+    currentGrade(id) {
+      const { attemptId } = getDraft(id);
+      return getAttempts(id).find((a) => a.id === attemptId)?.grade ?? null;
+    },
+
+    /** 解き直す。解答欄は空に戻すが、過去の解答記録は残す。 */
+    retry(id) {
+      return putDraft(id, { text: '', revealed: false, attemptId: null });
+    },
+  };
+}
