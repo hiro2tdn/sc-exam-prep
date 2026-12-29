@@ -1,7 +1,8 @@
 import { h, inline, block } from './dom.js';
 import { countChars } from './text.js';
 import { createSync } from './sync.js';
-import { GRADES } from './store.js';
+import { GRADES, REASONS } from './store.js';
+import { formatDay, localDay, nextDue, scheduleOf, STAGE_NAMES } from './review.js';
 
 const GRADE_NAMES = { '○': '正解', '△': '部分的に正解', '×': '不正解' };
 const SYNC_KEY = 'sc-exam-prep:v1:sync';
@@ -9,7 +10,28 @@ const SYNC_KEY = 'sc-exam-prep:v1:sync';
 const readSync = () => { try { return localStorage.getItem(SYNC_KEY) !== 'off'; } catch { return true; } };
 const writeSync = (on) => { try { localStorage.setItem(SYNC_KEY, on ? 'on' : 'off'); } catch { /* 既定値で動く */ } };
 
-function renderCard(sub, { store, next, goTo }) {
+const attemptMeta = (a) =>
+  `${formatDay(localDay(new Date(a.answeredAt)))}　${a.grade}${a.reasonTag ? `　${a.reasonTag}` : ''}${a.mode === '通常演習' ? '' : `　${a.mode}`}`;
+
+/** 過去の解答。答えを見る前のヒントにならないよう、解答例の開示後にだけ出す。 */
+function renderHistory(attempts) {
+  if (!attempts.length) return null;
+  const item = (a) => h('li', {}, h('p', { class: 'meta' }, attemptMeta(a)), h('p', { class: 'past-answer' }, a.answerText || '（無記入）'));
+  const [latest, ...older] = [...attempts].reverse();
+  return h('section', { class: 'history' },
+    h('h4', {}, '前回の解答'),
+    h('ul', {}, item(latest)),
+    older.length > 0 && h('details', {}, h('summary', {}, `それより前の解答　${older.length}件`), h('ul', {}, older.map(item))));
+}
+
+/** 採点後に、次にいつ復習するかを伝える文。 */
+function scheduleText(schedule) {
+  if (!schedule) return '';
+  if (schedule.done) return 'この設問の復習は完了しました。';
+  return `次の復習は${formatDay(schedule.dueDate)}です（${STAGE_NAMES[schedule.stage]}の復習）。`;
+}
+
+function renderCard(sub, { store, next, goTo, review }) {
   const promptId = `prompt-${sub.id}`;
   const countId = `count-${sub.id}`;
   const count = h('output', { class: 'count', id: countId });
@@ -48,25 +70,48 @@ function renderCard(sub, { store, next, goTo }) {
       class: 'grade',
       'data-grade': g,
       'aria-label': `${g} ${GRADE_NAMES[g]}`,
-      onclick: () => { store.grade(sub.id, g); paintGrades(); },
+      onclick: () => { store.grade(sub.id, g, review ? '復習' : '通常演習'); paint(); },
     }, g));
-    const paintGrades = () => {
-      const current = store.currentGrade(sub.id);
-      grades.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grade === current)));
+    const reasons = REASONS.map((r) => h('button', {
+      type: 'button',
+      'data-reason': r,
+      onclick: () => { store.setReason(sub.id, store.currentAttempt(sub.id)?.reasonTag === r ? null : r); paint(); },
+    }, r));
+    const reasonRow = h('div', { class: 'grading', role: 'group', 'aria-label': `${sub.label}を落とした理由` },
+      h('span', {}, '落とした理由（任意）'), reasons);
+    const scheduleNote = h('p', { class: 'schedule-note', role: 'status' });
+    const nextReview = review && h('a', { class: 'button' });
+    const paint = () => {
+      const current = store.currentAttempt(sub.id);
+      grades.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grade === current?.grade)));
+      reasons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reason === current?.reasonTag)));
+      reasonRow.hidden = !current || current.grade === '○';
+      scheduleNote.textContent = current ? scheduleText(scheduleOf(store.getAttempts(sub.id))) : '';
+      if (nextReview) {
+        const due = review.getDue();
+        const to = nextDue(due, sub.id);
+        nextReview.textContent = to ? `次の復習へ（残り${due.filter((i) => i.sub.id !== sub.id).length}件）` : '復習を終える';
+        nextReview.href = to ? `#/review/${to.question.id}/${to.sub.id}` : '#/review';
+      }
     };
-    paintGrades();
+    paint();
+    const past = store.getAttempts(sub.id).filter((a) => a.id !== store.getDraft(sub.id).attemptId);
     after.replaceChildren(
       official,
       ...(sub.explanation
         ? [h('section', { class: 'explanation' }, h('h4', {}, '自作解説（非公式）'), h('p', {}, inline(sub.explanation)))]
         : []),
+      renderHistory(past) ?? '',
       h('div', { class: 'grading', role: 'group', 'aria-label': `${sub.label}の自己採点` }, h('span', {}, '自己採点'), grades),
+      reasonRow,
+      scheduleNote,
       h('div', { class: 'actions' },
         h('button', {
           type: 'button',
           onclick: () => { store.retry(sub.id); textarea.value = ''; updateCount(); drawAfter(); textarea.focus(); },
         }, 'もう一度解く'),
-        next && h('button', { type: 'button', onclick: () => goTo(next.id, { force: true, focus: true }) }, `次へ：${next.label}`)));
+        nextReview,
+        !review && next && h('button', { type: 'button', onclick: () => goTo(next.id, { force: true, focus: true }) }, `次へ：${next.label}`)));
     if (focus === 'official') official.focus({ preventScroll: true });
   }
 
@@ -89,7 +134,10 @@ function renderCard(sub, { store, next, goTo }) {
   return { card, textarea };
 }
 
-export function renderPractice(root, question, startId, store) {
+export function renderPractice(root, question, startId, store, review = null) {
+  // 復習では、前回の解答と解答例を隠して解き直すところから始める
+  if (review && store.currentAttempt(startId) && review.getDue().some((i) => i.sub.id === startId)) store.retry(startId);
+
   const blocks = new Map(question.body.map((b) => [b.id, block(b)]));
   let active = null;
   let syncOn = readSync();
@@ -97,7 +145,7 @@ export function renderPractice(root, question, startId, store) {
   const items = question.subQuestions.map((sub, i) => ({
     id: sub.id,
     refs: sub.bodyRefs.map((ref) => blocks.get(ref)), // 先頭が主な参照箇所（スクロール先）
-    ...renderCard(sub, { store, next: question.subQuestions[i + 1], goTo }),
+    ...renderCard(sub, { store, next: question.subQuestions[i + 1], goTo, review: sub.id === startId ? review : null }),
   }));
   const byId = new Map(items.map((i) => [i.id, i]));
 
@@ -160,7 +208,7 @@ export function renderPractice(root, question, startId, store) {
 
   root.replaceChildren(
     h('header', { class: 'topbar compact' },
-      h('a', { href: '#/' }, '問題一覧'),
+      review ? h('a', { href: '#/review' }, '復習の一覧') : h('a', { href: '#/list' }, '問題一覧'),
       h('h1', {}, question.source),
       h('label', { class: 'sync-toggle' },
         h('input', { type: 'checkbox', checked: syncOn, onchange: (e) => { syncOn = e.target.checked; writeSync(syncOn); } }),
