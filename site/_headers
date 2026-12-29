@@ -1,0 +1,5 @@
+# Cloudflare Workers が静的ファイルに付けるヘッダー。通信先の制限は index.html のCSPで行う
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
