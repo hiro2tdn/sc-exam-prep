@@ -4,6 +4,7 @@
 
 const PREFIX = 'sc-exam-prep:v1:';
 export const GRADES = ['○', '△', '×'];
+export const REASONS = ['知識不足', '読み落とし', '言い回し', '時間切れ'];
 
 export function createStore(storage, { onError = () => {}, now = () => new Date() } = {}) {
   const read = (key, fallback) => {
@@ -57,6 +58,7 @@ export function createStore(storage, { onError = () => {}, now = () => new Date(
       const existing = attempts.find((a) => a.id === draft.attemptId);
       if (existing) {
         existing.grade = grade;
+        if (grade === '○') existing.reasonTag = null;
         write(`attempts:${id}`, attempts);
         return existing;
       }
@@ -74,9 +76,20 @@ export function createStore(storage, { onError = () => {}, now = () => new Date(
       return attempt;
     },
 
-    currentGrade(id) {
+    /** 今表示している解答の記録。採点前なら null。 */
+    currentAttempt(id) {
       const { attemptId } = getDraft(id);
-      return getAttempts(id).find((a) => a.id === attemptId)?.grade ?? null;
+      return getAttempts(id).find((a) => a.id === attemptId) ?? null;
+    },
+
+    /** 落とした理由。△・×の記録にだけ付く。null で外す。 */
+    setReason(id, reasonTag) {
+      if (reasonTag !== null && !REASONS.includes(reasonTag)) throw new Error(`不正な理由: ${reasonTag}`);
+      const attempts = getAttempts(id);
+      const attempt = attempts.find((a) => a.id === getDraft(id).attemptId);
+      if (!attempt || attempt.grade === '○') return;
+      attempt.reasonTag = reasonTag;
+      write(`attempts:${id}`, attempts);
     },
 
     /** 解き直す。解答欄は空に戻すが、過去の解答記録は残す。 */

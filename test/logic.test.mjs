@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { countChars, parseInline } from '../site/js/text.js';
 import { createStore } from '../site/js/store.js';
+import { addDays, buildQueue, dueOnly, localDay, nextDue, scheduleOf } from '../site/js/review.js';
 import { pickAnchor, probeLine } from '../site/js/sync.js';
 
 test('文字数は改行を除き、半角も全角も1文字', () => {
@@ -43,7 +44,7 @@ test('採点の付け直しは更新、解き直しは新しい記録', () => {
   s.grade('x', '×');
   s.grade('x', '△');
   s.retry('x');
-  assert.equal(s.currentGrade('x'), null);
+  assert.equal(s.currentAttempt('x'), null);
   s.reveal('x', '2回目');
   s.grade('x', '○');
   assert.deepEqual(s.getAttempts('x').map((a) => [a.answerText, a.grade]), [['1回目', '△'], ['2回目', '○']]);
@@ -67,4 +68,59 @@ test('同じ段落を参照する設問は、選択中のものを優先する',
   const anchors = [{ id: 'a', top: 10 }, { id: 'b', top: 10 }];
   assert.equal(pickAnchor(anchors, 20, null), 'a');
   assert.equal(pickAnchor(anchors, 20, 'b'), 'b');
+});
+
+test('理由は△・×にだけ付き、○に直すと消える', () => {
+  const s = createStore(memory());
+  s.setReason('x', '知識不足'); // 採点前は何も起きない
+  s.reveal('x', 'a');
+  s.grade('x', '×');
+  s.setReason('x', '読み落とし');
+  s.grade('x', '△');
+  assert.equal(s.currentAttempt('x').reasonTag, '読み落とし');
+  s.grade('x', '○');
+  assert.equal(s.currentAttempt('x').reasonTag, null);
+  s.setReason('x', '知識不足');
+  assert.equal(s.currentAttempt('x').reasonTag, null);
+});
+
+const at = (day, grade, hour = 12) => ({ grade, answeredAt: new Date(`${day}T${String(hour).padStart(2, '0')}:00:00`).toISOString() });
+
+test('復習は1日後、3日後、1週間後と進み、最後の○で完了する', () => {
+  const log = [at('2026-12-29', '×')];
+  assert.deepEqual(scheduleOf(log), { stage: 0, dueDate: '2026-12-30', done: false });
+  log.push(at('2026-12-30', '○'));
+  assert.deepEqual(scheduleOf(log), { stage: 1, dueDate: '2027-01-02', done: false });
+  log.push(at('2027-01-05', '○')); // 期日を過ぎたら、解いた日から数える
+  assert.deepEqual(scheduleOf(log), { stage: 2, dueDate: '2027-01-12', done: false });
+  log.push(at('2027-01-12', '○'));
+  assert.deepEqual(scheduleOf(log), { stage: 3, dueDate: null, done: true });
+  log.push(at('2027-02-01', '△'));
+  assert.deepEqual(scheduleOf(log), { stage: 0, dueDate: '2027-02-02', done: false });
+});
+
+test('途中の△・×は1日後に戻り、期日前の○では進まない', () => {
+  assert.equal(scheduleOf([at('2026-12-01', '○')]), null);
+  assert.equal(scheduleOf([at('2026-12-01', '×'), at('2026-12-01', '○')]).dueDate, '2026-12-02');
+  assert.deepEqual(scheduleOf([at('2026-12-01', '×'), at('2026-12-02', '○'), at('2026-12-05', '△')]),
+    { stage: 0, dueDate: '2026-12-06', done: false });
+});
+
+test('日付は端末の時間帯で数える', () => {
+  assert.equal(scheduleOf([at('2026-12-31', '×', 0)]).dueDate, '2027-01-01');
+  assert.equal(scheduleOf([at('2026-12-31', '×', 23)]).dueDate, '2027-01-01');
+  assert.equal(addDays('2028-02-28', 1), '2028-02-29');
+  assert.equal(localDay(new Date(2026, 0, 2)), '2026-01-02');
+});
+
+test('復習キューは期日順。次の設問は飛ばしたものへ戻る', () => {
+  const logs = { a: [at('2026-12-10', '×')], b: [at('2026-12-05', '△')], c: [at('2026-12-20', '×')], d: [at('2026-12-01', '○')] };
+  const index = { questions: [{ id: 'q', subQuestions: ['a', 'b', 'c', 'd'].map((id) => ({ id })) }] };
+  const queue = buildQueue(index, { getAttempts: (id) => logs[id] });
+  assert.deepEqual(queue.map((i) => i.sub.id), ['b', 'a', 'c']);
+  const due = dueOnly(queue, '2026-12-11');
+  assert.deepEqual(due.map((i) => i.sub.id), ['b', 'a']);
+  assert.equal(nextDue(due, 'b').sub.id, 'a');
+  assert.equal(nextDue(due, 'a').sub.id, 'b');
+  assert.equal(nextDue(due.slice(0, 1), 'b'), null);
 });

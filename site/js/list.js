@@ -1,8 +1,9 @@
 import { h } from './dom.js';
+import { page } from './home.js';
 
 const uniq = (xs) => [...new Set(xs)];
 
-export function renderList(root, index) {
+export function renderList(root, index, dueCount) {
   const filters = { exam: '', number: '' };
   const examOf = (q) => `${q.yearLabel} ${q.season}`;
   const results = h('div', { class: 'cards', 'aria-live': 'polite' });
@@ -28,15 +29,11 @@ export function renderList(root, index) {
       h('option', { value: '' }, 'すべて'),
       options.map(([value, text]) => h('option', { value }, text))));
 
-  root.replaceChildren(
-    h('header', { class: 'topbar' }, h('h1', {}, 'SC午後対策'), h('p', {}, '情報処理安全確保支援士試験 午後の設問別演習')),
-    h('main', { class: 'page' },
-      h('div', { class: 'filters' },
-        select('年度・期', 'exam', uniq(index.questions.map(examOf)).map((e) => [e, e])),
-        select('大問', 'number', uniq(index.questions.map((q) => q.number)).sort((a, b) => a - b).map((n) => [n, `問${n}`]))),
-      results),
-    h('footer', { class: 'site-footer' },
-      h('p', {}, '個人学習用の非公式サイトです。独立行政法人情報処理推進機構（IPA）とは関係ありません。'),
-      h('p', {}, '問題と解答例はIPAが公開している過去問題を出典とし、画面に合わせて構成を変えています。解答と採点はこのブラウザ内だけに保存し、外部へ送信しません。')));
+  page(root, 'list', dueCount,
+    h('h1', {}, '問題一覧'),
+    h('div', { class: 'filters' },
+      select('年度・期', 'exam', uniq(index.questions.map(examOf)).map((e) => [e, e])),
+      select('大問', 'number', uniq(index.questions.map((q) => q.number)).sort((a, b) => a - b).map((n) => [n, `問${n}`]))),
+    results);
   draw();
 }

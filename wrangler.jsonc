@@ -4,5 +4,7 @@
   // サーバー側の処理はなく、site/ のファイルをそのまま配信する
   "assets": { "directory": "./site", "not_found_handling": "none" },
   "workers_dev": true,
-  "preview_urls": true
+  // ブランチごとのプレビュー（Workers Buildsの npx wrangler preview）。空でも書かないとビルドが失敗する
+  "preview_urls": true,
+  "previews": {}
 }
