@@ -1,0 +1,11 @@
+{
+  "name": "sc-exam-prep",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "data": "node scripts/build-index.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

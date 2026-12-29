@@ -1,0 +1,8 @@
+{
+  "name": "sc-exam-prep",
+  "compatibility_date": "2026-12-04",
+  // サーバー側の処理はなく、site/ のファイルをそのまま配信する
+  "assets": { "directory": "./site", "not_found_handling": "none" },
+  "workers_dev": true,
+  "preview_urls": true
+}
