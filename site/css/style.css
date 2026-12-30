@@ -145,6 +145,7 @@ figcaption { font-size: 14px; font-weight: 600; text-align: center; }
 .block pre { margin: 0; padding: 12px; overflow-x: auto; border: 1px solid var(--line); font: 13px/1.6 ui-monospace, Consolas, "Noto Sans Mono CJK JP", monospace; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+.table-scroll table:has(th:nth-child(7)) { min-width: 880px; } /* 列の多い表は、字を詰めずに横へ動かす */
 th, td { padding: 6px 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-wrap; }
 th { background: var(--bg); }
 u { text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
