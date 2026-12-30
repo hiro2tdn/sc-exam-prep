@@ -54,7 +54,8 @@ function renderCard(sub, { store, next, goTo, flow }) {
 
   function drawAfter({ focus } = {}) {
     const { revealed } = store.getDraft(sub.id);
-    textarea.readOnly = revealed;
+    textarea.readOnly = revealed || flow?.exam === 'ended';
+    if (!revealed && flow?.exam === 'active') return; // 本番の終了までは開示の操作を出さない
     if (!revealed) {
       after.replaceChildren(h('button', {
         type: 'button',
@@ -80,7 +81,7 @@ function renderCard(sub, { store, next, goTo, flow }) {
     const reasonRow = h('div', { class: 'grading', role: 'group', 'aria-label': `${sub.label}を落とした理由` },
       h('span', {}, '落とした理由（任意）'), reasons);
     const scheduleNote = h('p', { class: 'schedule-note', role: 'status' });
-    const flowNext = flow && h('a', { class: 'button' });
+    const flowNext = flow?.next && h('a', { class: 'button' });
     const paint = () => {
       const current = store.currentAttempt(sub.id);
       grades.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grade === current?.grade)));
@@ -105,12 +106,12 @@ function renderCard(sub, { store, next, goTo, flow }) {
       reasonRow,
       scheduleNote,
       h('div', { class: 'actions' },
-        h('button', {
+        flow?.exam !== 'ended' && h('button', {
           type: 'button',
           onclick: () => { store.retry(sub.id); textarea.value = ''; updateCount(); drawAfter(); textarea.focus(); },
         }, 'もう一度解く'),
         flowNext,
-        !flow && next && h('button', { type: 'button', onclick: () => goTo(next.id, { force: true, focus: true }) }, `次へ：${next.label}`)));
+        !flow?.next && next && h('button', { type: 'button', onclick: () => goTo(next.id, { force: true, focus: true }) }, `次へ：${next.label}`)));
     if (focus === 'official') official.focus({ preventScroll: true });
   }
 
@@ -127,7 +128,7 @@ function renderCard(sub, { store, next, goTo, flow }) {
     after);
   // 設問のどこを押しても問題文の該当箇所を示す（ボタンや解答欄の操作は妨げない）
   card.addEventListener('click', (e) => {
-    if (!e.target.closest('button, textarea, a') && !String(getSelection())) goTo(sub.id, { force: true });
+    if (!e.target.closest('button, textarea, a, .term') && !String(getSelection())) goTo(sub.id, { force: true });
   });
   card.addEventListener('focusin', () => goTo(sub.id));
   return { card, textarea };
@@ -136,8 +137,10 @@ function renderCard(sub, { store, next, goTo, flow }) {
 /**
  * 演習画面。flow は大問の外から来たときの進み方で、null なら大問の順に進む。
  * {mode: 記録に残す解き方, back: {text, href}, next(設問id): {text, href}}
+ * 本番モードでは next の代わりに exam（'active' か 'ended'）と tools（上部に置く要素）を持つ。
+ * linkTerms は、渡した要素の中の略語を押せるようにする関数。
  */
-export function renderPractice(root, question, startId, store, flow = null) {
+export function renderPractice(root, question, startId, store, flow = null, linkTerms = null) {
 
   const blocks = new Map(question.body.map((b) => [b.id, block(b)]));
   let active = null;
@@ -146,7 +149,7 @@ export function renderPractice(root, question, startId, store, flow = null) {
   const items = question.subQuestions.map((sub, i) => ({
     id: sub.id,
     refs: sub.bodyRefs.map((ref) => blocks.get(ref)), // 先頭が主な参照箇所（スクロール先）
-    ...renderCard(sub, { store, next: question.subQuestions[i + 1], goTo, flow: sub.id === startId ? flow : null }),
+    ...renderCard(sub, { store, next: question.subQuestions[i + 1], goTo, flow: flow?.exam || sub.id === startId ? flow : null }),
   }));
   const byId = new Map(items.map((i) => [i.id, i]));
 
@@ -207,10 +210,16 @@ export function renderPractice(root, question, startId, store, flow = null) {
     }
   }
 
+  if (linkTerms) {
+    blocks.forEach(linkTerms);
+    right.querySelectorAll('.prompt, .sub > .block').forEach(linkTerms);
+  }
+
   root.replaceChildren(
     h('header', { class: 'topbar compact' },
       h('a', { href: flow?.back.href ?? '#/list' }, flow?.back.text ?? '問題一覧'),
       h('h1', {}, question.source),
+      flow?.tools ?? '',
       h('label', { class: 'sync-toggle' },
         h('input', { type: 'checkbox', checked: syncOn, onchange: (e) => { syncOn = e.target.checked; writeSync(syncOn); } }),
         'スクロールを同期')),

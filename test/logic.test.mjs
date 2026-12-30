@@ -4,6 +4,8 @@ import { countChars, parseInline } from '../site/js/text.js';
 import { createStore, REASONS } from '../site/js/store.js';
 import { addDays, buildQueue, dueOnly, localDay, nextDue, scheduleOf } from '../site/js/review.js';
 import { accuracy, byReason, byTheme, historyOf, nextInSet, reasonStats, statusOf, themeStats } from '../site/js/stats.js';
+import { examState, formatRemaining, warningLevel } from '../site/js/exam.js';
+import { searchTerms, splitTerms, spoiledBy, termPattern } from '../site/js/glossary.js';
 import { pickAnchor, probeLine } from '../site/js/sync.js';
 
 test('文字数は改行を除き、半角も全角も1文字', () => {
@@ -184,4 +186,77 @@ test('テーマの並びは大問をまたぎ、最後で終わる', () => {
   assert.equal(nextInSet(items, 'a').sub.id, 'c');
   assert.equal(nextInSet(items, 'c'), null);
   assert.equal(nextInSet(items, 'b'), null);
+});
+
+test('本番は開始時刻から150分。終わるまで開示も採点もできない', () => {
+  let t = Date.UTC(2026, 11, 1);
+  const s = createStore(memory(), { now: () => new Date(t) });
+  assert.equal(s.exam.get(), null);
+  s.saveText('a', '通常の書きかけ');
+  assert.equal(s.exam.start(['q'], ['a', 'b']), true);
+  s.exam.saveText('a', '本番の解答');
+  s.exam.reveal('a');
+  assert.equal(s.exam.getDraft('a').revealed, false);
+  assert.equal(s.exam.grade('a', '×', '本番'), null);
+  t += 149 * 60000;
+  assert.equal(s.exam.get().remaining, 60000);
+  t += 60000;
+  assert.deepEqual(s.exam.get(), { active: false, timedOut: true, remaining: 0, questionIds: ['q'] });
+  s.exam.saveText('a', '時間後の変更');
+  s.exam.reveal('a', '時間後の変更');
+  s.exam.grade('a', '×', '本番');
+  assert.deepEqual(s.getAttempts('a').map((a) => [a.answerText, a.grade, a.mode]), [['本番の解答', '×', '本番']]);
+  assert.equal(s.getDraft('a').text, '通常の書きかけ');
+  assert.equal(scheduleOf(s.getAttempts('a')).stage, 0);
+});
+
+test('提出で終わり、新しく始めると本番の解答だけ空になる', () => {
+  const s = createStore(memory());
+  s.exam.start(['q'], ['a']);
+  s.exam.saveText('a', 'x');
+  s.exam.finish();
+  assert.deepEqual([s.exam.get().active, s.exam.get().timedOut], [false, false]);
+  s.exam.reveal('a');
+  s.exam.grade('a', '○', '本番');
+  s.exam.start(['q'], ['a']);
+  assert.equal(s.exam.getDraft('a').text, '');
+  assert.equal(s.getAttempts('a').length, 1);
+});
+
+test('残り時間の表示と警告', () => {
+  assert.equal(formatRemaining(150 * 60000), '2:30:00');
+  assert.equal(formatRemaining(59001), '0:01:00');
+  assert.deepEqual([31, 30, 10].map((m) => warningLevel(m * 60000)), ['normal', 'caution', 'danger']);
+  // 端末の時計が開始時刻より前に戻っても、150分を超えない
+  assert.equal(examState({ startedAt: '2026-12-01T01:00:00Z', endedAt: null, questionIds: [] }, new Date('2026-12-01T00:00:00Z')).remaining, 150 * 60000);
+});
+
+const terms = [
+  { abbr: 'CD', expansion: 'x', meaning: '', themes: [] },
+  { abbr: 'CI/CD', expansion: 'Continuous', meaning: '自動化', themes: ['その他'] },
+  { abbr: 'CVSS', expansion: 'Scoring', meaning: '脆弱性の深刻さ', themes: ['脆弱性'], spoils: ['a'] },
+  { abbr: 'SCADA', expansion: 'y', meaning: 'CDではない', themes: ['その他'] },
+];
+
+test('略語は長いものを優先し、単語の途中には一致しない', () => {
+  const pick = (t) => splitTerms(t, termPattern(terms)).filter((p) => p.abbr).map((p) => p.abbr);
+  assert.deepEqual(pick('CI/CDとCD、CVSSv3とCVSS。ACD CD1 CDN'), ['CI/CD', 'CD', 'CVSS', 'CVSS']);
+  assert.equal(splitTerms('前CD後', termPattern(terms)).map((p) => p.text).join(''), '前CD後');
+  assert.deepEqual(splitTerms('CD', termPattern([])), [{ text: 'CD' }]);
+});
+
+test('辞書は全角・小文字でも探せ、略語の一致を先に出す', () => {
+  const find = (q) => searchTerms(terms, q).map((e) => e.abbr);
+  assert.deepEqual(find('ｃｄ'), ['CD', 'CI/CD', 'SCADA']);
+  assert.deepEqual(find('脆弱性 深刻'), ['CVSS']);
+  assert.equal(find('').length, 4);
+  assert.deepEqual(find('該当なし'), []);
+});
+
+test('答えに当たる説明は、解答例を見るまで伏せる', () => {
+  const s = createStore(memory());
+  assert.deepEqual(spoiledBy(terms[2], s), ['a']);
+  assert.deepEqual(spoiledBy(terms[0], s), []);
+  s.reveal('a', '');
+  assert.deepEqual(spoiledBy(terms[2], s), []);
 });

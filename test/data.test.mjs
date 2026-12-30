@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SITE, buildIndex, loadQuestions, validate } from '../scripts/data.mjs';
+import { SITE, buildIndex, loadGlossary, loadQuestions, validate, validateGlossary } from '../scripts/data.mjs';
 
 const loaded = loadQuestions();
 
@@ -23,4 +23,11 @@ test('検査が不備を見つける', () => {
   q.subQuestions[0].bodyRefs = ['p9'];
   q.subQuestions[0].charLimit = 0;
   assert.equal(validate(q, '2025-spring-pm-q1.json').length, 2);
+});
+
+test('略語辞書に不備がなく、不備があれば見つける', () => {
+  const ids = loaded.flatMap((l) => l.question.subQuestions.map((s) => s.id));
+  const glossary = loadGlossary();
+  assert.deepEqual(validateGlossary(glossary, ids), []);
+  assert.equal(validateGlossary([glossary[0], { ...glossary[0], themes: ['x'], spoils: ['y'] }], ids).length, 3);
 });
