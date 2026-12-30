@@ -36,7 +36,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .topbar h1 { font-size: 24px; line-height: 1.4; }
 .topbar:not(.compact) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 12px; }
 .site-name { font-size: 18px; font-weight: 700; }
-nav { display: flex; gap: 4px; margin-inline: -10px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin-inline: -10px; }
 nav a { padding: 6px 10px; border-radius: 6px; font-size: 15px; text-decoration: none; white-space: nowrap; }
 nav a:hover { text-decoration: underline; }
 nav a[aria-current] { background: var(--bg); color: var(--ink); font-weight: 700; }
@@ -71,6 +71,19 @@ a.button.primary { background: var(--accent); border-color: var(--accent); color
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; padding: 0; list-style: none; }
 .chips a { display: block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; text-decoration: none; }
 .chips a:hover { border-color: var(--accent); }
+.mark { margin-left: 6px; color: var(--ink); font-weight: 700; }
+.queue .mark { margin-left: 0; }
+.legend { margin-bottom: 12px; }
+.theme-link { margin-bottom: 16px; }
+.spaced { margin-top: 12px; }
+.stats { margin-top: 12px; font-size: 15px; }
+.stats th, .stats td { padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; vertical-align: middle; }
+.stats thead th { font-size: 13px; font-weight: 400; color: var(--muted); }
+.stats tbody th { width: 9em; font-weight: 400; }
+.stats .num { width: 1%; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stats .num:last-child { padding-right: 0; }
+.bar { display: block; height: 12px; min-width: 60px; border-radius: 0 4px 4px 0; background: var(--line); }
+.bar > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 .source { font-size: 13px; line-height: 1.6; color: var(--muted); }
 .source span { display: block; }
 .site-footer { max-width: 992px; margin: 0 auto; padding: 16px 16px 40px; font-size: 13px; color: var(--muted); }
