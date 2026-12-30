@@ -702,6 +702,952 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2024-autumn-pm-q1",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "秋期",
+      "number": 1,
+      "title": "インシデントレスポンス",
+      "source": "出典：令和6年度 秋期 情報処理安全確保支援士試験 午後 問1",
+      "subQuestions": [
+        {
+          "id": "2024-autumn-pm-q1-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-3",
+          "label": "設問1（3）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-4",
+          "label": "設問1（4）",
+          "themes": [
+            "インシデント対応",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-5",
+          "label": "設問1（5）",
+          "themes": [
+            "インシデント対応",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-6",
+          "label": "設問1（6）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-7",
+          "label": "設問1（7）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-1-8",
+          "label": "設問1（8）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q1-2",
+          "label": "設問2",
+          "themes": [
+            "インシデント対応",
+            "ネットワーク"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-autumn-pm-q2",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "秋期",
+      "number": 2,
+      "title": "ドメイン名の変更とメールの詐称対策",
+      "source": "出典：令和6年度 秋期 情報処理安全確保支援士試験 午後 問2",
+      "subQuestions": [
+        {
+          "id": "2024-autumn-pm-q2-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-2",
+          "label": "設問2",
+          "themes": [
+            "ネットワーク",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-4-1",
+          "label": "設問4（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-4-2",
+          "label": "設問4（2）",
+          "themes": [
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-4-3",
+          "label": "設問4（3）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-5-1",
+          "label": "設問5（1）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q2-5-2",
+          "label": "設問5（2）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-autumn-pm-q3",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "秋期",
+      "number": 3,
+      "title": "ECサイトのクレジットカード情報の漏えい",
+      "source": "出典：令和6年度 秋期 情報処理安全確保支援士試験 午後 問3",
+      "subQuestions": [
+        {
+          "id": "2024-autumn-pm-q3-1",
+          "label": "設問1",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q3-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q3-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q3-2-3",
+          "label": "設問2（3）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q3-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "インシデント対応",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q3-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "インシデント対応"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-autumn-pm-q4",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "秋期",
+      "number": 4,
+      "title": "転職支援サイトのセキュリティ診断",
+      "source": "出典：令和6年度 秋期 情報処理安全確保支援士試験 午後 問4",
+      "subQuestions": [
+        {
+          "id": "2024-autumn-pm-q4-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-1-3",
+          "label": "設問1（3）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-1-4",
+          "label": "設問1（4）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-1-5",
+          "label": "設問1（5）",
+          "themes": [
+            "脆弱性",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-2",
+          "label": "設問2",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-autumn-pm-q4-3",
+          "label": "設問3",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-spring-pm-q1",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "春期",
+      "number": 1,
+      "title": "APIセキュリティ",
+      "source": "出典：令和6年度 春期 情報処理安全確保支援士試験 午後 問1",
+      "subQuestions": [
+        {
+          "id": "2024-spring-pm-q1-1",
+          "label": "設問1",
+          "themes": [
+            "認証",
+            "その他"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-2-a",
+          "label": "設問2（2）　データ",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-2-b",
+          "label": "設問2（2）　内容",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-3",
+          "label": "設問2（3）",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-4",
+          "label": "設問2（4）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-2-5",
+          "label": "設問2（5）",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "脆弱性",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-3-3",
+          "label": "設問3（3）",
+          "themes": [
+            "脆弱性",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-3-4-a",
+          "label": "設問3（4）　利点",
+          "themes": [
+            "脆弱性",
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q1-3-4-b",
+          "label": "設問3（4）　内容",
+          "themes": [
+            "脆弱性",
+            "インシデント対応"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-spring-pm-q2",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "春期",
+      "number": 2,
+      "title": "VPNとDDoS攻撃への対策",
+      "source": "出典：令和6年度 春期 情報処理安全確保支援士試験 午後 問2",
+      "subQuestions": [
+        {
+          "id": "2024-spring-pm-q2-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-1-3",
+          "label": "設問1（3）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-4-1",
+          "label": "設問4（1）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q2-4-2",
+          "label": "設問4（2）",
+          "themes": [
+            "ネットワーク"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-spring-pm-q3",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "春期",
+      "number": 3,
+      "title": "Webアプリの脆弱性（XSS・CSRF・認可・SSRF）",
+      "source": "出典：令和6年度 春期 情報処理安全確保支援士試験 午後 問3",
+      "subQuestions": [
+        {
+          "id": "2024-spring-pm-q3-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-4-1",
+          "label": "設問4（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-4-2",
+          "label": "設問4（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-4-3",
+          "label": "設問4（3）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q3-4-4",
+          "label": "設問4（4）",
+          "themes": [
+            "脆弱性"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-spring-pm-q4",
+      "year": 2024,
+      "yearLabel": "令和6年度",
+      "season": "春期",
+      "number": 4,
+      "title": "Web受注システムのセキュリティレビュー",
+      "source": "出典：令和6年度 春期 情報処理安全確保支援士試験 午後 問4",
+      "subQuestions": [
+        {
+          "id": "2024-spring-pm-q4-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "認証",
+            "その他"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "認証",
+            "その他"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-1-3",
+          "label": "設問1（3）",
+          "themes": [
+            "暗号"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-3",
+          "label": "設問2（3）",
+          "themes": [
+            "認証",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-4",
+          "label": "設問2（4）",
+          "themes": [
+            "暗号"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-5",
+          "label": "設問2（5）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-6",
+          "label": "設問2（6）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2024-spring-pm-q4-2-7",
+          "label": "設問2（7）",
+          "themes": [
+            "暗号"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-autumn-pm-q1",
+      "year": 2023,
+      "yearLabel": "令和5年度",
+      "season": "秋期",
+      "number": 1,
+      "title": "ECサイトへの格納型XSS攻撃",
+      "source": "出典：令和5年度 秋期 情報処理安全確保支援士試験 午後 問1",
+      "subQuestions": [
+        {
+          "id": "2023-autumn-pm-q1-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-1-2",
+          "label": "設問1（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-2",
+          "label": "設問2",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-3-3",
+          "label": "設問3（3）",
+          "themes": [
+            "脆弱性",
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q1-4",
+          "label": "設問4",
+          "themes": [
+            "脆弱性"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-autumn-pm-q2",
+      "year": 2023,
+      "yearLabel": "令和5年度",
+      "season": "秋期",
+      "number": 2,
+      "title": "無線LANとファイル持出し対策",
+      "source": "出典：令和5年度 秋期 情報処理安全確保支援士試験 午後 問2",
+      "subQuestions": [
+        {
+          "id": "2023-autumn-pm-q2-1-1",
+          "label": "設問1（1）",
+          "themes": [
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-1-2-c",
+          "label": "設問1（2）　c",
+          "themes": [
+            "認証",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-1-2-d",
+          "label": "設問1（2）　d",
+          "themes": [
+            "認証",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-1-3",
+          "label": "設問1（3）",
+          "themes": [
+            "ネットワーク",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "その他"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "ネットワーク",
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "認証",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "認証",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-3",
+          "label": "設問3（3）",
+          "themes": [
+            "認証",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-4",
+          "label": "設問3（4）",
+          "themes": [
+            "認証",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-5",
+          "label": "設問3（5）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-6",
+          "label": "設問3（6）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q2-3-7",
+          "label": "設問3（7）",
+          "themes": [
+            "ネットワーク"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-autumn-pm-q3",
+      "year": 2023,
+      "yearLabel": "令和5年度",
+      "season": "秋期",
+      "number": 3,
+      "title": "継続的インテグレーションサービスのインシデント",
+      "source": "出典：令和5年度 秋期 情報処理安全確保支援士試験 午後 問3",
+      "subQuestions": [
+        {
+          "id": "2023-autumn-pm-q3-1",
+          "label": "設問1",
+          "themes": [
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "認証",
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-3",
+          "label": "設問2（3）",
+          "themes": [
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-4",
+          "label": "設問2（4）",
+          "themes": [
+            "脆弱性",
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-5",
+          "label": "設問2（5）",
+          "themes": [
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-2-6",
+          "label": "設問2（6）",
+          "themes": [
+            "暗号",
+            "ネットワーク"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-3-1",
+          "label": "設問3（1）",
+          "themes": [
+            "インシデント対応"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-3-2",
+          "label": "設問3（2）",
+          "themes": [
+            "インシデント対応",
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-3-3",
+          "label": "設問3（3）",
+          "themes": [
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-3-4-a",
+          "label": "設問3（4）　影響",
+          "themes": [
+            "インシデント対応",
+            "暗号"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q3-3-4-b",
+          "label": "設問3（4）　対応",
+          "themes": [
+            "インシデント対応",
+            "暗号"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-autumn-pm-q4",
+      "year": 2023,
+      "yearLabel": "令和5年度",
+      "season": "秋期",
+      "number": 4,
+      "title": "委託先を含むリスクアセスメント",
+      "source": "出典：令和5年度 秋期 情報処理安全確保支援士試験 午後 問4",
+      "subQuestions": [
+        {
+          "id": "2023-autumn-pm-q4-1",
+          "label": "設問1",
+          "themes": [
+            "その他",
+            "認証"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q4-2-1",
+          "label": "設問2（1）",
+          "themes": [
+            "その他",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q4-2-2",
+          "label": "設問2（2）",
+          "themes": [
+            "その他",
+            "脆弱性"
+          ]
+        },
+        {
+          "id": "2023-autumn-pm-q4-3",
+          "label": "設問3",
+          "themes": [
+            "その他"
+          ]
+        }
+      ]
     }
   ]
 }
