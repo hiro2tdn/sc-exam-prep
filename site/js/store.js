@@ -4,6 +4,7 @@
 
 const PREFIX = 'sc-exam-prep:v1:';
 export const GRADES = ['○', '△', '×'];
+export const MODES = ['通常演習', '復習'];
 export const REASONS = ['知識不足', '読み落とし', '言い回し', '時間切れ'];
 
 export function createStore(storage, { onError = () => {}, now = () => new Date() } = {}) {
@@ -50,7 +51,7 @@ export function createStore(storage, { onError = () => {}, now = () => new Date(
     },
 
     /** 自己採点。開示前は記録しない。同じ解答の付け直しは記録を増やさず更新する。 */
-    grade(id, grade, mode = '通常演習') {
+    grade(id, grade, mode = MODES[0]) {
       if (!GRADES.includes(grade)) throw new Error(`不正な採点: ${grade}`);
       const draft = getDraft(id);
       if (!draft.revealed) return null;

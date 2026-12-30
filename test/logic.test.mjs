@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { countChars, parseInline } from '../site/js/text.js';
-import { createStore } from '../site/js/store.js';
+import { createStore, REASONS } from '../site/js/store.js';
 import { addDays, buildQueue, dueOnly, localDay, nextDue, scheduleOf } from '../site/js/review.js';
+import { accuracy, byReason, byTheme, historyOf, nextInSet, reasonStats, statusOf, themeStats } from '../site/js/stats.js';
 import { pickAnchor, probeLine } from '../site/js/sync.js';
 
 test('文字数は改行を除き、半角も全角も1文字', () => {
@@ -123,4 +124,64 @@ test('復習キューは期日順。次の設問は飛ばしたものへ戻る',
   assert.equal(nextDue(due, 'b').sub.id, 'a');
   assert.equal(nextDue(due, 'a').sub.id, 'b');
   assert.equal(nextDue(due.slice(0, 1), 'b'), null);
+});
+
+const setIndex = { questions: [
+  { id: 'q2', subQuestions: [{ id: 'a', themes: ['認証', '暗号'] }, { id: 'b', themes: ['暗号'] }] },
+  { id: 'q1', subQuestions: [{ id: 'c', themes: ['認証'] }, { id: 'd', themes: ['脆弱性'] }] },
+] };
+function solve(s, id, grade, reason = null) {
+  s.retry(id);
+  s.reveal(id, 'x');
+  s.grade(id, grade);
+  s.setReason(id, reason);
+}
+
+test('状態は未着手、演習中、採点済み。解き直し中も前の採点が残る', () => {
+  const s = createStore(memory());
+  assert.deepEqual(statusOf(s, 'a'), { state: '未着手', grade: null });
+  s.saveText('a', '途中');
+  assert.equal(statusOf(s, 'a').state, '演習中');
+  s.reveal('a', '途中');
+  assert.equal(statusOf(s, 'a').state, '演習中');
+  s.grade('a', '△');
+  assert.deepEqual(statusOf(s, 'a'), { state: '採点済み', grade: '△' });
+  s.retry('a');
+  assert.deepEqual(statusOf(s, 'a'), { state: '採点済み', grade: '△' });
+  s.saveText('a', '2回目');
+  assert.deepEqual(statusOf(s, 'a'), { state: '演習中', grade: '△' });
+});
+
+test('正答率は設問ごとに最新の採点を数え、低い順、未採点は最後', () => {
+  const s = createStore(memory());
+  solve(s, 'a', '×');
+  solve(s, 'a', '○');
+  solve(s, 'b', '△');
+  assert.deepEqual(themeStats(setIndex, s).map((t) => [t.theme, t.correct, t.graded, t.total, t.rate]),
+    [['暗号', 1, 2, 2, 0.5], ['認証', 1, 1, 2, 1], ['脆弱性', 0, 0, 1, null]]);
+  assert.equal(accuracy([], s).rate, null);
+});
+
+test('理由の内訳は△・×の全記録を数え、○になっても残る', () => {
+  let t = 0;
+  const s = createStore(memory(), { now: () => new Date(Date.UTC(2026, 11, 1, 0, t++)) });
+  solve(s, 'a', '×', '知識不足');
+  solve(s, 'c', '△');
+  solve(s, 'a', '×', '知識不足');
+  solve(s, 'a', '○');
+  const history = historyOf(setIndex, s);
+  assert.deepEqual(history.map((i) => i.sub.id + i.attempt.grade), ['a○', 'a×', 'c△', 'a×']);
+  const { total, rows } = reasonStats(history, REASONS);
+  assert.equal(total, 3);
+  assert.deepEqual(rows.map((r) => r.count), [2, 0, 0, 0, 1]);
+  assert.deepEqual(byReason(setIndex, s, '知識不足').map((i) => i.sub.id), ['a']);
+  assert.equal(reasonStats([], REASONS).rows[0].rate, 0);
+});
+
+test('テーマの並びは大問をまたぎ、最後で終わる', () => {
+  const items = byTheme(setIndex, '認証');
+  assert.deepEqual(items.map((i) => i.sub.id), ['a', 'c']);
+  assert.equal(nextInSet(items, 'a').sub.id, 'c');
+  assert.equal(nextInSet(items, 'c'), null);
+  assert.equal(nextInSet(items, 'b'), null);
 });

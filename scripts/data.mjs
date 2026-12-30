@@ -1,9 +1,9 @@
 // 問題データの読込・検査・索引の生成
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { THEMES } from '../site/js/stats.js';
 
 export const SITE = fileURLToPath(new URL('../site/', import.meta.url));
-export const THEMES = ['認証', '暗号', 'ネットワーク', 'インシデント対応', '脆弱性', '法令', 'その他'];
 const SEASONS = { 春期: 'spring', 秋期: 'autumn' };
 const BLOCK_TYPES = ['heading', 'text', 'box', 'code', 'figure', 'table'];
 
@@ -68,7 +68,7 @@ export function buildIndex(questions) {
   return {
     questions: [...questions].sort((a, b) => order(b) - order(a) || a.number - b.number).map((q) => ({
       id: q.id, year: q.year, yearLabel: q.yearLabel, season: q.season, number: q.number, title: q.title, source: q.source,
-      subQuestions: q.subQuestions.map(({ id, label }) => ({ id, label })),
+      subQuestions: q.subQuestions.map(({ id, label, themes }) => ({ id, label, themes })),
     })),
   };
 }
