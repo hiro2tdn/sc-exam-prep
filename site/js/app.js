@@ -2,7 +2,9 @@ import { h } from './dom.js';
 import { createStore, MODES, REASONS } from './store.js';
 import { renderList } from './list.js';
 import { renderPractice } from './practice.js';
-import { renderHome, renderQueue } from './home.js';
+import { examName, renderHome, renderQueue } from './home.js';
+import { examFlow, renderExam } from './examview.js';
+import { createTermLinks, renderGlossary } from './terms.js';
 import { renderSet, renderStats, setHref } from './summary.js';
 import { buildQueue, dueOnly, localDay, nextDue } from './review.js';
 import { byReason, byTheme, nextInSet, THEMES } from './stats.js';
@@ -60,6 +62,12 @@ function setFlow({ kind, name, items }) {
   };
 }
 
+/** 本番が終わったら結果の画面へ移る。 */
+function endExam() {
+  if (location.hash === '#/exam') route();
+  else location.hash = '#/exam';
+}
+
 let navigation = 0;
 async function route() {
   const current = ++navigation;
@@ -68,24 +76,47 @@ async function route() {
   const [questionId, subId] = inSet ? rest.slice(1) : rest;
   try {
     const index = await getJson('data/index.json');
-    const entry = (screen === 'practice' || screen === 'review' || inSet) && index.questions.find((q) => q.id === questionId);
-    const question = entry && await getJson(`data/questions/${entry.id}.json`);
+    const entry = (screen === 'practice' || screen === 'review' || screen === 'exam' || inSet) && index.questions.find((q) => q.id === questionId);
+    if (current !== navigation) return;
+    const exam = store.exam.get();
+    const inExam = entry && exam?.questionIds.includes(entry.id);
+    // 本番で解いている間は、同じ問題をほかの入口から開いても本番の画面にする。本番にない問題は本番の画面で開かない
+    if (inExam && exam.active && screen !== 'exam') { location.replace(`#/exam/${entry.id}`); return; }
+    if (entry && !inExam && screen === 'exam') { location.replace('#/exam'); return; }
+    // 辞書を読めなくても演習はできるようにする
+    const [question, glossary] = await Promise.all([
+      entry && getJson(`data/questions/${entry.id}.json`),
+      screen === 'glossary' ? getJson('data/glossary.json')
+        : entry && !(screen === 'exam' && exam.active) ? getJson('data/glossary.json').catch(() => []) : [],
+    ]);
+    const nameOf = (id) => {
+      const q = index.questions.find((x) => x.subQuestions.some((s) => s.id === id));
+      return `${examName(q)} ${q.subQuestions.find((s) => s.id === id).label}`;
+    };
     if (current !== navigation) return; // 読込中に別画面へ移った
     const getDue = () => dueOnly(buildQueue(index, store), localDay(new Date()));
     const set = inSet ? findSet(index, screen, rest[0]) : null;
     document.body.classList.toggle('practice', Boolean(question));
     if (question) {
       document.title = `${question.yearLabel} ${question.season} 問${question.number} - SC午後対策`;
-      const flow = screen === 'review' ? reviewFlow(getDue, subId)
-        : set?.items.some((i) => i.sub.id === subId) ? setFlow(set)
-          : null;
-      renderPractice(root, question, subId, store, flow);
+      const flow = screen === 'exam' ? examFlow(index, store, question.id, endExam)
+        : screen === 'review' ? reviewFlow(getDue, subId)
+          : set?.items.some((i) => i.sub.id === subId) ? setFlow(set)
+            : null;
+      renderPractice(root, question, subId, screen === 'exam' ? store.exam : store, flow,
+        glossary.length ? createTermLinks(glossary, store, nameOf) : null);
     } else if (screen === 'review') {
       document.title = '復習 - SC午後対策';
       renderQueue(root, index, store);
     } else if (set) {
       document.title = `${set.name} - SC午後対策`;
       renderSet(root, store, getDue().length, set);
+    } else if (screen === 'exam') {
+      document.title = '本番モード - SC午後対策';
+      renderExam(root, index, store, getDue().length, { onEnd: endExam, onStart: (id) => { location.hash = `#/exam/${id}`; } });
+    } else if (screen === 'glossary') {
+      document.title = '略語辞書 - SC午後対策';
+      renderGlossary(root, glossary, store, getDue().length, nameOf);
     } else if (screen === 'stats') {
       document.title = '集計 - SC午後対策';
       renderStats(root, index, store, getDue().length);

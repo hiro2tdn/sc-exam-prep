@@ -13,7 +13,9 @@ export function page(root, current, dueCount, ...content) {
         link('home', '#/', 'ホーム'),
         link('list', '#/list', '問題一覧'),
         link('review', '#/review', dueCount ? `復習（${dueCount}件）` : '復習'),
-        link('stats', '#/stats', '集計'))),
+        link('exam', '#/exam', '本番'),
+        link('stats', '#/stats', '集計'),
+        link('glossary', '#/glossary', '略語'))),
     h('main', { class: 'page' }, content),
     h('footer', { class: 'site-footer' },
       h('p', {}, '個人学習用の非公式サイトです。独立行政法人情報処理推進機構（IPA）とは関係ありません。'),
@@ -36,9 +38,14 @@ export function renderHome(root, index, store) {
   const due = dueOnly(queue, localDay(new Date()));
   const unfinished = findUnfinished(index, store);
   const weak = themeStats(index, store).filter((t) => t.rate !== null).slice(0, 3);
+  const inExam = store.exam.get()?.active;
   page(root, 'home', due.length,
     h('h1', {}, '今日やること'),
     h('div', { class: 'cards' },
+      inExam && h('section', { class: 'card' },
+        h('h2', {}, '本番モードの途中です'),
+        h('p', {}, 'この画面を見ている間も、時間は進んでいます。'),
+        h('a', { class: 'button primary', href: '#/exam' }, '本番に戻る')),
       h('section', { class: 'card' },
         h('h2', {}, '復習'),
         due.length
@@ -56,6 +63,10 @@ export function renderHome(root, index, store) {
         h('h2', {}, '新しく解く'),
         h('p', {}, '大問か設問を選んで始めます。'),
         h('a', { class: 'button', href: '#/list' }, '問題を選ぶ')),
+      !inExam && h('section', { class: 'card' },
+        h('h2', {}, '本番モード'),
+        h('p', {}, '大問を選び、150分で通して解きます。'),
+        h('a', { class: 'button', href: '#/exam' }, '本番モードへ')),
       weak.length > 0 && h('section', { class: 'card' },
         h('h2', {}, 'テーマ別の正答率（低い順）'),
         h('table', { class: 'stats', 'aria-label': 'テーマ別の正答率' }, h('tbody', {}, themeRows(weak))),

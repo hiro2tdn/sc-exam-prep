@@ -62,6 +62,23 @@ export function validate(q, file, fileExists = (p) => existsSync(SITE + p)) {
   return errors;
 }
 
+export const loadGlossary = () => JSON.parse(readFileSync(`${SITE}data/glossary.json`, 'utf8'));
+
+/** 略語辞書の不備を返す。subIds は収録済みの設問id。 */
+export function validateGlossary(entries, subIds) {
+  const errors = [];
+  const seen = new Set();
+  for (const e of entries) {
+    const check = (ok, message) => { if (!ok) errors.push(`glossary.json: ${e.abbr}の${message}`); };
+    for (const key of ['abbr', 'expansion', 'meaning']) check(typeof e[key] === 'string' && e[key].trim() !== '', `${key}がない`);
+    check(e.themes?.length > 0 && e.themes.every((t) => THEMES.includes(t)), 'テーマが不正');
+    check((e.spoils ?? []).every((id) => subIds.includes(id)), 'spoilsに、存在しない設問がある');
+    check(!seen.has(`${e.abbr}|${e.expansion}`), '同じ英語が重複');
+    seen.add(`${e.abbr}|${e.expansion}`);
+  }
+  return errors;
+}
+
 /** 一覧画面用の索引。新しい試験が先、同じ試験の中は大問番号順。 */
 export function buildIndex(questions) {
   const order = (q) => q.year * 2 + (q.season === '秋期' ? 1 : 0);
