@@ -10,13 +10,16 @@
 
 ## 使い方
 
-Node.js 22以上が必要です。依存パッケージはなく、インストールもビルドも不要です。
+Node.js 22以上が必要です。サイトを開くだけなら、インストールもビルドも不要です。
 
 ```sh
 npm start      # http://localhost:8000/ で開く
-npm test       # 動作と問題データの検査
 npm run data   # 問題データを検査し、索引（site/data/index.json）を作り直す
+npm install    # テストの準備（初回だけ）
+npm test       # 動作、問題データ、画面の検査
 ```
+
+画面のテストにはGoogle Chromeを使います。別の場所のChromeやChromiumを使うときは、環境変数 `CHROME_PATH` に実行ファイルの場所を指定します。
 
 `site/` をそのまま静的サイトとして配信できます。
 
@@ -70,6 +73,8 @@ Cloudflare Workersの静的ファイル配信を使います（設定は `wrangl
 | 本番ブランチ | `main` |
 | ビルドコマンド | `npm test`（問題データに不備があれば公開を止める） |
 | デプロイコマンド | `npx wrangler deploy` |
+
+プルリクエストでは、GitHub Actionsの `test` が公開用のビルド（公開はしない）とテストを確認します。Workers BuildsにはChromeがないため、そこでの `npm test` は画面のテストを自動で飛ばします。
 
 履歴はアドレスごとに分かれるため、手元（localhost）で解いた記録は公開版には出ません。
 
